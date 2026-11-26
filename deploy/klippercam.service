@@ -1,0 +1,20 @@
+[Unit]
+Description=KlipperCam camera viewer
+After=network.target
+
+[Service]
+Type=simple
+User=r1f2l
+SupplementaryGroups=video
+WorkingDirectory=/opt/klippercam
+EnvironmentFile=/etc/klippercam.env
+ExecStart=/usr/bin/python3 /opt/klippercam/backend/cam_server.py
+Restart=on-failure
+RestartSec=3
+StateDirectory=klippercam
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/klippercam
+
+[Install]
+WantedBy=multi-user.target
